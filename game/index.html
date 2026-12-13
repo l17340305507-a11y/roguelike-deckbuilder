@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebound Sigils — a roguelike deckbuilder</title>
+<meta name="description" content="Chart a branching map of rooms, build a deck of tide sigils, read enemy intents, and slay Vesskar, the Drowned Crown.">
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(120% 100% at 50% 0%, #0a3550 0%, #04121f 62%, #020a12 100%);
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #game {
+    display: block;
+    border-radius: 10px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(127, 212, 193, 0.25);
+    touch-action: none;
+    cursor: pointer;
+  }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="800"
+  aria-label="Tidebound Sigils, a roguelike deckbuilder. Choose rooms on the map, play cards from your hand with Energy, read enemy intents, and defeat the boss. Keys 1 to 9 play cards, Enter ends the turn, D views the deck."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
